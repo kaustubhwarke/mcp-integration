@@ -5,9 +5,10 @@ MCP integration
 > This repository **implements the assignment described below**. For build, run, and
 > design details of the implementation, jump to the
 > **[Implementation & Usage Guide](#implementation--usage-guide)** further down this file
-> (or the linked docs: [ARCHITECTURE.md](ARCHITECTURE.md), [HLD.md](HLD.md),
-> [LLD.md](LLD.md), [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md),
-> [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)).
+> — all documentation lives in **[docs/](docs/)** (start at **[docs/README.md](docs/README.md)**):
+> [docs/design/ARCHITECTURE.md](docs/design/ARCHITECTURE.md), [docs/design/HLD.md](docs/design/HLD.md),
+> [docs/design/LLD.md](docs/design/LLD.md), [docs/project/PROJECT_STRUCTURE.md](docs/project/PROJECT_STRUCTURE.md),
+> [docs/guides/DEMO_SCRIPT.md](docs/guides/DEMO_SCRIPT.md).
 
 ## Brief
 
@@ -121,8 +122,8 @@ matching system, delivered in two parts:
                          └─────────────────┘
 ```
 
-Full detail: **[ARCHITECTURE.md](ARCHITECTURE.md)** · **[HLD.md](HLD.md)** ·
-**[LLD.md](LLD.md)** · **[PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)** ·
+Full detail: **[docs/design/ARCHITECTURE.md](docs/design/ARCHITECTURE.md)** · **[docs/design/HLD.md](docs/design/HLD.md)** ·
+**[docs/design/LLD.md](docs/design/LLD.md)** · **[docs/project/PROJECT_STRUCTURE.md](docs/project/PROJECT_STRUCTURE.md)** ·
 workflow state machine: **[docs/diagrams/workflow.md](docs/diagrams/workflow.md)**.
 
 ---
@@ -286,7 +287,7 @@ python scripts/ablation.py --providers hash local      # add sentence-transforme
 | State machine / workflow diagram | [docs/diagrams/workflow.md](docs/diagrams/workflow.md) |
 | Test scenarios | `tests/` (unit + integration) |
 | Docs (ARCHITECTURE/HLD/LLD/PLAN/STRUCTURE) | see [Documentation](#documentation) |
-| Demo video (5–6 min) | see [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) for the walkthrough script |
+| Demo video (5–6 min) | see [docs/guides/DEMO_SCRIPT.md](docs/guides/DEMO_SCRIPT.md) for the walkthrough script |
 
 ---
 
@@ -295,27 +296,30 @@ python scripts/ablation.py --providers hash local      # add sentence-transforme
 - **RAG (extractor & embedding validation + provider trade-offs).** Extractors and
   embedders are pluggable behind protocols; `scripts/ablation.py` measures ranking
   quality (top-1, MRR, separation, cost) across providers, written up in
-  **[docs/ABLATION.md](docs/ABLATION.md)**.
+  **[docs/guides/ABLATION.md](docs/guides/ABLATION.md)**.
 - **Agentic (state persistence, error handling, observability).** Durable SQLite
   checkpointing; per-node structured error capture with graceful degradation; structured
   logging, tracing spans, metrics, and scoped retries with backoff — see
-  **[docs/OBSERVABILITY.md](docs/OBSERVABILITY.md)**.
+  **[docs/guides/OBSERVABILITY.md](docs/guides/OBSERVABILITY.md)**.
 
 ---
 
 ## Documentation
 
+All documentation lives under **[docs/](docs/)**; **[docs/README.md](docs/README.md)** is the hub.
+
 | Doc | Contents |
 |-----|----------|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | System architecture, components, data flow, decisions |
-| [HLD.md](HLD.md) | High-level design: context, containers, sequences |
-| [LLD.md](LLD.md) | Low-level design: modules, classes, contracts |
-| [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Phased build plan & milestones |
-| [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) | Full package/file hierarchy |
-| [docs/ABLATION.md](docs/ABLATION.md) | Extractor/embedding ablation & trade-offs |
-| [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) | Logging, tracing, metrics, retries |
+| [docs/README.md](docs/README.md) | Documentation index / hub (audience + reading order) |
+| [docs/design/ARCHITECTURE.md](docs/design/ARCHITECTURE.md) | System architecture, components, data flow, decisions |
+| [docs/design/HLD.md](docs/design/HLD.md) | High-level design: context, containers, sequences |
+| [docs/design/LLD.md](docs/design/LLD.md) | Low-level design: modules, classes, contracts |
+| [docs/project/IMPLEMENTATION_PLAN.md](docs/project/IMPLEMENTATION_PLAN.md) | Phased build plan & milestones |
+| [docs/project/PROJECT_STRUCTURE.md](docs/project/PROJECT_STRUCTURE.md) | Full package/file hierarchy |
+| [docs/guides/ABLATION.md](docs/guides/ABLATION.md) | Extractor/embedding ablation & trade-offs |
+| [docs/guides/OBSERVABILITY.md](docs/guides/OBSERVABILITY.md) | Logging, tracing, metrics, retries |
 | [docs/diagrams/workflow.md](docs/diagrams/workflow.md) | Agent ↔ MCP workflow state machine |
-| [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | 5–6 min demo walkthrough |
+| [docs/guides/DEMO_SCRIPT.md](docs/guides/DEMO_SCRIPT.md) | 5–6 min demo walkthrough |
 
 ---
 

@@ -36,9 +36,9 @@ runs).
   failure/empty paths finalize cleanly.
 
 ## Phase 4 — Feedback incorporation ✅
-- RAG: ablation harness (`scripts/ablation.py`) + [docs/ABLATION.md](docs/ABLATION.md).
+- RAG: ablation harness (`scripts/ablation.py`) + [ABLATION.md](../guides/ABLATION.md).
 - Agentic: durable state, structured per-node errors + graceful degradation, structured
-  logging/tracing/metrics/retries — [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md).
+  logging/tracing/metrics/retries — [OBSERVABILITY.md](../guides/OBSERVABILITY.md).
 
 ## Phase 5 — Tests, data & docs ✅
 - `tests/` unit + integration (offline; integration marker for MCP subprocess).

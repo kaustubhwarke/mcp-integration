@@ -12,17 +12,21 @@ mcp-integration/
 ├── .env.example                   # Configuration template (all PM_* env vars)
 ├── .gitignore                     # Ignores secrets, venvs, runtime state, caches, IDE files
 │
-├── README.md                      # Front door: quickstart, MCP surface, assignment mapping
-├── ARCHITECTURE.md                # System architecture, data flow, design decisions
-├── HLD.md                         # High-level design: context, containers, NFRs
-├── LLD.md                         # Low-level design: modules, classes, contracts
-├── IMPLEMENTATION_PLAN.md         # Phased build plan & verification status
-├── PROJECT_STRUCTURE.md           # This file
+├── README.md                      # Front door: assignment brief + implementation guide; links into docs/
 │
-├── docs/
-│   ├── ABLATION.md                # Extractor/embedding ablation & provider trade-offs (feedback A)
-│   ├── OBSERVABILITY.md           # Logging, tracing, metrics, retries, error handling (feedback B)
-│   ├── DEMO_SCRIPT.md             # 5–6 minute demo walkthrough
+├── docs/                          # All project documentation lives here
+│   ├── README.md                  # Documentation index / hub (audience + reading order)
+│   ├── design/                    # Architecture & design
+│   │   ├── ARCHITECTURE.md        # System architecture, data flow, design decisions
+│   │   ├── HLD.md                 # High-level design: context, containers, NFRs
+│   │   └── LLD.md                 # Low-level design: modules, classes, contracts
+│   ├── project/                   # Planning & repository layout
+│   │   ├── IMPLEMENTATION_PLAN.md # Phased build plan & verification status
+│   │   └── PROJECT_STRUCTURE.md   # This file
+│   ├── guides/                    # Evaluation, operations & demo guides
+│   │   ├── ABLATION.md            # Extractor/embedding ablation & provider trade-offs (feedback A)
+│   │   ├── OBSERVABILITY.md       # Logging, tracing, metrics, retries, error handling (feedback B)
+│   │   └── DEMO_SCRIPT.md         # 5–6 minute demo walkthrough
 │   └── diagrams/
 │       └── workflow.md            # Agent ↔ MCP workflow state machine + sequence (deliverable)
 │

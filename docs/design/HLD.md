@@ -61,7 +61,7 @@ flowchart LR
 ## 5. Key sequences
 
 The end-to-end happy-path sequence and the state machine (with error routing) are in
-[docs/diagrams/workflow.md](docs/diagrams/workflow.md). Summary:
+[the workflow diagram](../diagrams/workflow.md). Summary:
 
 `load_job → discover → ingest → retrieve → rank → report`, with any step able to divert to
 `finalize` (which always emits a report).
@@ -73,7 +73,7 @@ The end-to-end happy-path sequence and the state machine (with error routing) ar
 | **Security** | Path-containment sandbox; secrets only via env; logs to stderr on stdio | `test_filesystem.py` traversal tests |
 | **Reliability** | Per-item batch error capture; graceful LLM fallback; retries with backoff | `test_mcp_tools.py`, `test_agent_graph.py` |
 | **Durability** | External on-disk vector store; SQLite checkpoints | `test_embeddings_store.py` persist test |
-| **Observability** | Structured logs, spans, metrics | [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) |
+| **Observability** | Structured logs, spans, metrics | [OBSERVABILITY.md](../guides/OBSERVABILITY.md) |
 | **Testability** | Offline stubs, dependency injection | 38 passing tests, no network |
 | **Portability** | stdio/HTTP transports; Windows/Linux | Verified on Windows + Python 3.12 |
 | **Extensibility** | Protocols + factories for every provider | ablation harness |
