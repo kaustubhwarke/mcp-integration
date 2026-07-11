@@ -1,0 +1,87 @@
+2# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+develop-eggs/
+pip-wheel-metadata/
+
+# ---------------------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---------------------------------------------------------------------------
+# Secrets & environment configuration  (NEVER commit real API keys)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ---------------------------------------------------------------------------
+# Application runtime state (durable, but machine-local — not source)
+# ---------------------------------------------------------------------------
+# LangGraph SQLite checkpointer database
+checkpoints/
+*.sqlite
+*.sqlite3
+*.db
+# ChromaDB persistent vector store
+.chroma/
+chroma/
+vector_store/
+data/vector_store/
+# Ingested / generated resume artifacts (keep only committed samples)
+data/incoming/
+data/processed/
+# Agent-generated match reports (runtime output, not source)
+data/reports/
+reports/
+# Structured log output
+logs/
+*.log
+
+# ---------------------------------------------------------------------------
+# Test / coverage / type-check artifacts
+# ---------------------------------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# ---------------------------------------------------------------------------
+# ML model caches (sentence-transformers / HF downloads)
+# ---------------------------------------------------------------------------
+.cache/
+models_cache/
+.huggingface/
+
+# ---------------------------------------------------------------------------
+# IDE / editor
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.claude

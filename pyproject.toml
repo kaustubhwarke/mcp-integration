@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "profile-matcher-mcp"
+version = "1.0.0"
+description = "Enterprise MCP-based resume/profile matching system: a JSON-RPC 2.0 MCP filesystem server and a LangGraph agent that consumes it as an MCP client for RAG-based candidate-to-job matching."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "Kaustubh Warke" }]
+keywords = ["mcp", "model-context-protocol", "langgraph", "rag", "agent", "resume-matching"]
+
+# Base install is intentionally light: it covers the MCP server, the real MCP client
+# path, PDF extraction, the agent, and the fully-offline retrieval path (hash embedder +
+# disk vector store). The heavy ML backends (sentence-transformers/torch, chromadb) are
+# opt-in extras — the system degrades to the offline path without them.
+dependencies = [
+    # --- Model Context Protocol (Part A) ---
+    "mcp>=1.2.0",                     # official MCP SDK (FastMCP, JSON-RPC 2.0 transport)
+
+    # --- Agent orchestration (Part B) ---
+    "langgraph>=0.2.60",
+    "langgraph-checkpoint-sqlite>=2.0.0",   # durable state persistence (feedback: robust state persistence)
+    "langchain-core>=0.3.30",
+    "langchain-anthropic>=0.3.0",           # Claude LLM provider (light; no torch)
+    "langchain-mcp-adapters>=0.1.0",        # bridge MCP tools -> LangChain/LangGraph
+
+    # --- Document extraction (pluggable) ---
+    "pypdf>=5.0.0",
+    "pdfplumber>=0.11.0",
+
+    # --- Cross-cutting: config, observability, resilience ---
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "structlog>=24.1.0",              # structured logging (feedback: observability)
+    "tenacity>=8.3.0",                # retry with backoff (feedback: retries)
+    "opentelemetry-api>=1.25.0",      # tracing hooks (optional exporter)
+    "python-dotenv>=1.0.0",
+    "watchfiles>=0.22.0",             # efficient directory watching for watch_directory()
+]
+
+[project.optional-dependencies]
+# Local, high-quality embeddings (on-device; pulls torch). Recommended production default.
+local = ["sentence-transformers>=3.0.0"]
+# Persistent ANN vector store. Without it the system uses the disk-backed store.
+chroma = ["chromadb>=0.5.0"]
+# Everything for the recommended production configuration.
+full = ["sentence-transformers>=3.0.0", "chromadb>=0.5.0"]
+# Hosted embedding providers used by the ablation harness (feedback A).
+embeddings-cloud = ["voyageai>=0.3.0", "openai>=1.40.0"]
+otel = ["opentelemetry-sdk>=1.25.0", "opentelemetry-exporter-otlp>=1.25.0"]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+]
+
+[project.scripts]
+# Console entry points mirroring the required top-level deliverables.
+filesystem-mcp-server = "profile_matcher.mcp_server.server:main"
+matching-agent = "profile_matcher.agent.matching_agent:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra -q"
+markers = [
+    "integration: end-to-end tests that spin up the MCP server (may require optional deps)",
+    "requires_llm: tests that need a live ANTHROPIC_API_KEY",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+ignore_missing_imports = true
