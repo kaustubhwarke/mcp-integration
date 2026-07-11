@@ -1,0 +1,25 @@
+{
+  "name": "Carol Mendes",
+  "title": "Platform / Backend Engineer",
+  "skills": [
+    "Python",
+    "Go",
+    "Kafka",
+    "PostgreSQL",
+    "AWS",
+    "EKS",
+    "Terraform",
+    "gRPC",
+    "observability"
+  ],
+  "experience": [
+    {
+      "company": "StreamScale",
+      "highlights": [
+        "Async Kafka data pipelines in Python at billions of events",
+        "PostgreSQL analytics schemas; AWS EKS with Terraform + CI/CD",
+        "Prometheus metrics and OpenTelemetry tracing"
+      ]
+    }
+  ]
+}
