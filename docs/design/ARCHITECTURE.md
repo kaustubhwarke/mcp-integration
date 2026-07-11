@@ -52,7 +52,7 @@ profile_matcher/
 5. **Reporting.** A markdown report is rendered and persisted back through the MCP
    `write_file` tool.
 
-See [docs/diagrams/workflow.md](docs/diagrams/workflow.md) for the state machine and the
+See [workflow diagram](../diagrams/workflow.md) for the state machine and the
 over-the-wire sequence.
 
 ## 4. Cross-cutting concerns
@@ -79,7 +79,7 @@ over-the-wire sequence.
 
 3. **Everything pluggable that prior feedback said to validate.** Extractors, embedding
    providers, and vector stores sit behind protocols with factories, so choices are A/B
-   testable (`scripts/ablation.py`) and documented ([docs/ABLATION.md](docs/ABLATION.md)).
+   testable (`scripts/ablation.py`) and documented ([ABLATION.md](../guides/ABLATION.md)).
 
 4. **Offline-first for robustness/testability.** A hash embedder, disk vector store, and
    deterministic stub reasoner let the entire pipeline run with no API keys, model
